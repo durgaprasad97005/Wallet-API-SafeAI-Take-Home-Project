@@ -24,7 +24,7 @@ type Repository struct {
 }
 
 func NewRepository(db *mongo.Database) *Repository {
-	return &Repository{collection: db.Collection("wallets")}
+	return &Repository{collection: db.Collection("accounts")}
 }
 
 func (r *Repository) CreateAccount(ctx context.Context) (Account, error) {
@@ -55,7 +55,7 @@ func (r *Repository) Deposit(ctx context.Context, id string, amount int64) (Acco
 		},
 		options.FindOneAndUpdate().SetReturnDocument(options.After),
 	).Decode(&account)
-	
+
 	if errors.Is(err, mongo.ErrNoDocuments) {
 		return Account{}, ErrAccountNotFound
 	}
@@ -100,13 +100,13 @@ func (r *Repository) Transfer(ctx context.Context, fromID, toID string, amount i
 			"$inc": bson.M{"balance": -amount},
 			"$set": bson.M{"updatedAt": now},
 		}); err != nil {
-			return nil, fmt.Errorf("debit wallet: %w", err)
+			return nil, fmt.Errorf("debit account: %w", err)
 		}
 		if _, err := r.collection.UpdateOne(sc, bson.M{"_id": toID}, bson.M{
 			"$inc": bson.M{"balance": amount},
 			"$set": bson.M{"updatedAt": now},
 		}); err != nil {
-			return nil, fmt.Errorf("credit wallet: %w", err)
+			return nil, fmt.Errorf("credit account: %w", err)
 		}
 		return nil, nil
 	})

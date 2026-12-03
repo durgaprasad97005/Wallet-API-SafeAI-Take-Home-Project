@@ -1,4 +1,4 @@
-# Wallet API
+# Account API
 
 Run the API with:
 

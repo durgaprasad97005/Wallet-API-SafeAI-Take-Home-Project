@@ -19,32 +19,32 @@ func (h *Handler) createAccount(c fiber.Ctx) error {
 	if err != nil {
 		return writeError(c, err)
 	}
-	return c.Status(fiber.StatusCreated).JSON(account)
+	return c.Status(fiber.StatusCreated).JSON(fiber.Map{"account": account})
 }
 
 func (h *Handler) deposit(c fiber.Ctx) error {
 	var request amountRequest
 	if err := c.Bind().Body(&request); err != nil {
-		return fiber.ErrBadRequest
+		return writeError(c, fiber.ErrBadRequest)
 	}
 
 	account, err := h.service.Deposit(c.Params("id"), request.AmountPaise)
 	if err != nil {
 		return writeError(c, err)
 	}
-	return c.JSON(account)
+	return c.Status(fiber.StatusOK).JSON(fiber.Map{"account": account})
 }
 
 func (h *Handler) transfer(c fiber.Ctx) error {
 	var request transferRequest
 	if err := c.Bind().Body(&request); err != nil {
-		return fiber.ErrBadRequest
+		return writeError(c, fiber.ErrBadRequest)
 	}
 
 	if err := h.service.Transfer(request.FromAccountID, request.ToAccountID, request.AmountPaise); err != nil {
 		return writeError(c, err)
 	}
-	return c.SendStatus(fiber.StatusNoContent)
+	return c.Status(fiber.StatusOK).JSON(fiber.Map{"message": "transfer completed"})
 }
 
 func (h *Handler) balance(c fiber.Ctx) error {
@@ -52,7 +52,7 @@ func (h *Handler) balance(c fiber.Ctx) error {
 	if err != nil {
 		return writeError(c, err)
 	}
-	return c.JSON(account)
+	return c.Status(fiber.StatusOK).JSON(fiber.Map{"account": account})
 }
 
 func writeError(c fiber.Ctx, err error) error {
