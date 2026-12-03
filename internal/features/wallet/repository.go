@@ -18,11 +18,6 @@ var (
 	ErrSameAccount       = errors.New("source and destination accounts must differ")
 )
 
-type Account struct {
-	ID           string `json:"id" bson:"_id"`
-	BalancePaise int64  `json:"balance_paise" bson:"balance_paise"`
-}
-
 type Repository struct {
 	collection *mongo.Collection
 }

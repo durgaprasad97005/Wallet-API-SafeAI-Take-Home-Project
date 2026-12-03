@@ -10,16 +10,6 @@ type Handler struct {
 	service *Service
 }
 
-type amountRequest struct {
-	AmountPaise int64 `json:"amount_paise"`
-}
-
-type transferRequest struct {
-	FromAccountID string `json:"from_account_id"`
-	ToAccountID   string `json:"to_account_id"`
-	AmountPaise   int64  `json:"amount_paise"`
-}
-
 func (h *Handler) createAccount(c fiber.Ctx) error {
 	account, err := h.service.CreateAccount()
 	if err != nil {
