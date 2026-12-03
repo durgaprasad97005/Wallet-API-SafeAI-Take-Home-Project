@@ -1,0 +1,19 @@
+.env
+
+# Go build output
+/bin/
+*.exe
+*.exe~
+*.test
+*.out
+
+# Dependency and tooling caches
+vendor/
+.gocache/
+
+# IDE and OS files
+.idea/
+.vscode/
+*.swp
+.DS_Store
+Thumbs.db
