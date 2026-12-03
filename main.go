@@ -14,12 +14,12 @@ func main() {
 		log.Fatal(err)
 	}
 
-	client, err := database.Connect(cfg.MongoURI)
+	db, err := database.Connect(cfg.MongoURI)
 	if err != nil {
 		log.Fatal(err)
 	}
-	defer client.Disconnect(context.Background())
+	defer db.Client().Disconnect(context.Background())
 
-	app := newApp()
+	app := newApp(db)
 	log.Fatal(app.Listen(":" + cfg.Port))
 }
