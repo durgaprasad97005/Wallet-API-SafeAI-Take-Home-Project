@@ -6,7 +6,9 @@ import (
 )
 
 func RegisterRoutes(app *fiber.App, db *mongo.Database) {
-	handler := &Handler{service: NewService(NewRepository(db))}
+	repository := NewRepository(db)
+	service := NewService(repository)
+	handler := NewHandler(service)
 
 	app.Post("/accounts", handler.createAccount)
 	app.Post("/accounts/:id/deposit", handler.deposit)

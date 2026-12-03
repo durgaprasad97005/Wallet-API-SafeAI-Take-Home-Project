@@ -6,17 +6,10 @@ import (
 )
 
 type Service struct {
-	repository WalletRepository
+	repository *Repository
 }
 
-type WalletRepository interface {
-	CreateAccount(context.Context) (Account, error)
-	Deposit(context.Context, string, int64) (Account, error)
-	Transfer(context.Context, string, string, int64) error
-	Balance(context.Context, string) (Account, error)
-}
-
-func NewService(repository WalletRepository) *Service {
+func NewService(repository *Repository) *Service {
 	return &Service{repository: repository}
 }
 

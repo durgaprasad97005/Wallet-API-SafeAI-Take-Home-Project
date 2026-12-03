@@ -10,6 +10,10 @@ type Handler struct {
 	service *Service
 }
 
+func NewHandler(service *Service) *Handler {
+	return &Handler{service: service}
+}
+
 func (h *Handler) createAccount(c fiber.Ctx) error {
 	account, err := h.service.CreateAccount()
 	if err != nil {
