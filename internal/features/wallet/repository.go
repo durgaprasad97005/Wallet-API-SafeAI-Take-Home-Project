@@ -88,11 +88,12 @@ func (r *Repository) Transfer(ctx context.Context, fromID, toID string, amount i
 		if err != nil {
 			return nil, err
 		}
-		if _, err := r.findOne(sc, toID); err != nil {
+		to, err := r.findOne(sc, toID)
+		if err != nil {
 			return nil, err
 		}
-		if from.BalancePaise < amount {
-			return nil, ErrInsufficientFunds
+		if _, _, err := applyTransfer(from, to, amount); err != nil {
+			return nil, err
 		}
 
 		now := time.Now().UTC()
@@ -111,6 +112,22 @@ func (r *Repository) Transfer(ctx context.Context, fromID, toID string, amount i
 		return nil, nil
 	})
 	return err
+}
+
+func applyTransfer(from, to Account, amount int64) (Account, Account, error) {
+	if amount <= 0 {
+		return Account{}, Account{}, ErrInvalidAmount
+	}
+	if from.ID == to.ID {
+		return Account{}, Account{}, ErrSameAccount
+	}
+	if from.BalancePaise < amount {
+		return Account{}, Account{}, ErrInsufficientFunds
+	}
+
+	from.BalancePaise -= amount
+	to.BalancePaise += amount
+	return from, to, nil
 }
 
 func (r *Repository) findOne(ctx context.Context, id string) (Account, error) {
