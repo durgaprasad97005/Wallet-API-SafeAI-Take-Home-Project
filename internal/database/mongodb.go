@@ -3,14 +3,13 @@ package database
 import (
 	"context"
 	"fmt"
-	"os"
 	"time"
 
 	"go.mongodb.org/mongo-driver/mongo"
 	"go.mongodb.org/mongo-driver/mongo/options"
 )
 
-func Connect(uri string) (*mongo.Database, error) {
+func Connect(uri, databaseName string) (*mongo.Database, error) {
 	client, err := mongo.Connect(context.Background(), options.Client().ApplyURI(uri))
 	if err != nil {
 		return nil, fmt.Errorf("connect to mongodb: %w", err)
@@ -23,6 +22,6 @@ func Connect(uri string) (*mongo.Database, error) {
 		return nil, fmt.Errorf("ping mongodb: %w", err)
 	}
 
-	database := client.Database(os.Getenv("MONGO_DATABASE"))
+	database := client.Database(databaseName)
 	return database, nil
 }

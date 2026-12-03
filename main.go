@@ -14,7 +14,7 @@ func main() {
 		log.Fatal(err)
 	}
 
-	db, err := database.Connect(cfg.MongoURI)
+	db, err := database.Connect(cfg.MongoURI, cfg.MongoDatabase)
 	if err != nil {
 		log.Fatal(err)
 	}
